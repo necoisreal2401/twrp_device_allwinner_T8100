@@ -27,9 +27,9 @@ jobs:
       - name: Sync TWRP 11 Manifest & Device Tree
         run: |
           mkdir -p ~/twrp && cd ~/twrp
-          repo init --depth=1 --no-clone-bundle --no-tags -u https://github.com -b twrp-11
+          repo init --depth=1 --no-clone-bundle --no-tags -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-11
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
-          git clone -b twrp-11 https://github.com{{ github.repository }}.git device/allwinner/T8100
+          git clone -b twrp-11 https://github.com/necoisreal2401/twrp_device_allwinner_T8100.git device/allwinner/T8100
 
       - name: Build recovery.img
         run: |
